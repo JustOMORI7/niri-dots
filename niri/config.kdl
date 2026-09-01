@@ -86,7 +86,7 @@ spawn-sh-at-startup "awww img --transition-type grow --transition-fps 60 /home/o
 spawn-sh-at-startup "swaybg -m fill -i /home/omori/Pictures/ddg/sogoodomg-blur.jpg"
 spawn-at-startup "hypridle"
 spawn-at-startup "swaync"
-spawn-sh-at-startup "ython3 -m http.server 1225 --directory /home/omori/.config/bin/dashboard"
+spawn-sh-at-startup "python3 -m http.server 1225 --directory /home/omori/.config/bin/dashboard"
 
 hotkey-overlay {
     skip-at-startup
@@ -123,7 +123,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="Helium"
+    match app-id=r#"firefox$"#
     open-maximized true
     opacity 0.9
 }
@@ -132,6 +132,7 @@ window-rule {
     match app-id="swayimg"
     match app-id="Ferdium"
     match app-id="org.qbittorrent.qBittorrent"
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
     open-floating true
 }
 
@@ -157,7 +158,7 @@ layer-rule {
 binds {
     Mod+Return { spawn "kitty"; }
     Mod+D { spawn-sh "rofi -show drun"; }
-    Mod+F { spawn-sh "helium --ozone-platform=x11"; }
+    Mod+F { spawn "firefox"; }
     Mod+T { spawn "nemo"; }
     Mod+E { spawn "ferdium"; }
     Mod+X { spawn "ymuse"; }
