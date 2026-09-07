@@ -82,8 +82,8 @@ blur {
 
 spawn-at-startup "waybar"
 spawn-at-startup "awww-daemon"
-spawn-sh-at-startup "awww img --transition-type grow --transition-fps 60 /home/omori/Pictures/ddg/sogoodomg.jpg"
-spawn-sh-at-startup "swaybg -m fill -i /home/omori/Pictures/ddg/sogoodomg-blur.jpg"
+spawn-sh-at-startup "awww img --transition-type grow --transition-fps 60 /home/omori/Pictures/other/mywall.png"
+spawn-sh-at-startup "swaybg -m fill -i /home/omori/Pictures/other/sogoodomg-blur.jpg"
 spawn-at-startup "hypridle"
 spawn-at-startup "swaync"
 spawn-sh-at-startup "python3 -m http.server 1225 --directory /home/omori/.config/bin/dashboard"
