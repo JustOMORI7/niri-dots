@@ -48,14 +48,14 @@
 
     "custom/music": {
         "format": "  {}",
-        "exec": "mpc current -f '%artist% - %title%'",
+        "exec": "playerctl -p spotify metadata --format '{{ artist }} - {{ title }}'",
         "interval": 1,
         "rotate": 270,
         "tooltip": false,
-        "on-click": "mpc toggle",
-        "on-click-right": "ymuse",
-        "on-scroll-down": "mpc next",
-        "on-scroll-up": "mpc prev",
+        "on-click": "playerctl -p spotify play-pause",
+        "on-click-right": "spotify",
+        "on-scroll-down": "playerctl -p spotify next",
+        "on-scroll-up": "playerctl -p spotify previous",
         "max-length": 38,
         "ellipsis": "..."
     },

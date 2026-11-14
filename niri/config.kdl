@@ -50,7 +50,7 @@ layout {
         // off
 
         width 2
-        active-color "#c06a86"
+        active-color "#9399b2"
         inactive-color "#505050"
         urgent-color "#9b0000"
     }
@@ -82,7 +82,7 @@ blur {
 
 spawn-at-startup "waybar"
 spawn-at-startup "awww-daemon"
-spawn-sh-at-startup "awww img --transition-type grow --transition-fps 60 /home/omori/Pictures/other/mywall.png"
+spawn-sh-at-startup "awww img --transition-type grow --transition-fps 60 /home/omori/Pictures/catpp/catpp_5.webp"
 spawn-sh-at-startup "swaybg -m fill -i /home/omori/Pictures/other/sogoodomg-blur.jpg"
 spawn-at-startup "hypridle"
 spawn-at-startup "swaync"
@@ -131,6 +131,7 @@ window-rule {
 window-rule {
     match app-id="swayimg"
     match app-id="Ferdium"
+    match app-id="Spotify"
     match app-id="org.qbittorrent.qBittorrent"
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
     open-floating true
@@ -161,7 +162,7 @@ binds {
     Mod+F { spawn "firefox"; }
     Mod+T { spawn "nemo"; }
     Mod+E { spawn "ferdium"; }
-    Mod+X { spawn "ymuse"; }
+    Mod+X { spawn "spotify"; }
 
     Mod+Ctrl+L { spawn "hyprlock"; }
     Mod+Alt+R { spawn "~/.config/bin/recorder.sh"; }
@@ -178,9 +179,9 @@ binds {
     XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
     XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
 
-    Mod+Ctrl+Space { spawn-sh "mpc toggle"; }
-    Mod+Ctrl+M     { spawn-sh "mpc next"; }
-    Mod+Ctrl+N     { spawn-sh "mpc prev"; }
+    Mod+Ctrl+Space { spawn-sh "playerctl -p spotify play-pause"; }
+    Mod+Ctrl+M     { spawn-sh "playerctl -p spotify next"; }
+    Mod+Ctrl+N     { spawn-sh "playerctl -p spotify previous"; }
 
     XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }

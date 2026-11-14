@@ -17,7 +17,7 @@ window#waybar > box {
     background-color: rgba(27, 27, 27, 0.60);
     min-width: 50px;
     border-radius: 7px 0 0 7px;
-    border: 2px solid #c06a86;
+    border: 2px solid #9399b2;
     border-right: none;
 }
 

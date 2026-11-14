@@ -9,7 +9,7 @@ configuration {
     bg-dim:                     #121212ca;
     bg-hover:                   #222222;
     text-main:                  #e0e0e0;
-    accent-color:               #c06a86;
+    accent-color:               #9399b2;
     scroll-bar:                 #333333;
     
     background-color:           transparent;
