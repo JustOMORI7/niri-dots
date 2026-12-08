@@ -15,6 +15,7 @@
     ],
     "modules-right": [
         "custom/power",
+        "battery",
         "pulseaudio",
         "backlight",
         "clock"
@@ -28,26 +29,43 @@
     },
 
     "pulseaudio": {
+        "justify": "center",
         "format": "{volume}",
-        "format-muted": "󰝟",
+        "format-muted": "<span size='170%' rise='-2000'>󰝟</span>",
         "tooltip-format": "Volume: {volume}%",
         "on-click": "pavucontrol"
     },
 
+    "battery": {
+        "interval": 30,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "justify": "center",
+        "format": "<span size='200%' rise='-2000'>{icon}</span>\n{capacity}%",
+        //"format": " {icon}\n{capacity}%",
+        "format-charging": "<span size='130%' rise='-2000'></span>\n{capacity}%",
+        "format-plugged": "<span size='130%' rise='-2000'></span>\n{capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    },
+
     "backlight": {
+        "justify": "center",
         "format": "{percent}",
         "tooltip-format": "Brightness: {percent}%"
     },
 
     "custom/power": {
-        "format": " ",
+        "justify": "center",
+        "format": "<span size='160%' rise='-2000'></span>",
         "tooltip-format": "Double-click: Power Off\nRight-click: Reboot",
         "on-double-click": "systemctl poweroff",
         "on-click-right": "reboot"
     },
 
     "custom/music": {
-        "format": "  {}",
+        "format": "<span size='170%' rise='-2000'></span> {}",
         "exec": "playerctl -p spotify metadata --format '{{ artist }} - {{ title }}'",
         "interval": 1,
         "rotate": 270,

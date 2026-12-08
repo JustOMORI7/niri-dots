@@ -17,9 +17,18 @@ input {
         tap
         natural-scroll
         scroll-factor 0.5
+        accel-speed 0.07
+        accel-profile "adaptive"
     }
     
     focus-follows-mouse max-scroll-amount="10%"
+}
+
+output "eDP-1" {
+    mode "1920x1200@60.001"
+    scale 1
+    transform "normal"
+    position x=0 y=0
 }
 
 cursor {
@@ -83,11 +92,13 @@ blur {
 
 spawn-at-startup "waybar"
 spawn-at-startup "awww-daemon"
-spawn-sh-at-startup "awww img --transition-type grow --transition-fps 60 /home/omori/Pictures/catpp/catpp_5.webp"
-spawn-sh-at-startup "swaybg -m fill -i /home/omori/Pictures/other/sogoodomg-blur.jpg"
+spawn-sh-at-startup "awww img --transition-type grow --transition-fps 60 /home/chomu/Pictures/catpp/catpp-5.webp"
+spawn-sh-at-startup "swaybg -m fill -i /home/chomu/Pictures/other/sogoodomg-blur.jpg"
 spawn-at-startup "hypridle"
 spawn-at-startup "swaync"
-spawn-sh-at-startup "python3 -m http.server 1225 --directory /home/omori/.config/bin/dashboard"
+spawn-sh-at-startup "easyeffects -w"
+spawn-sh-at-startup "/nix/store/*mate-polkit*/libexec/polkit-mate-authentication-agent-1"
+spawn-sh-at-startup "python3 -m http.server 1225 --directory /home/chomu/.config/bin/dashboard"
 
 hotkey-overlay {
     skip-at-startup
@@ -125,6 +136,7 @@ window-rule {
 
 window-rule {
     match app-id=r#"firefox$"#
+    match app-id=r#"helium$"#
     open-maximized true
     opacity 0.9
 }
@@ -251,6 +263,7 @@ binds {
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
 
     Mod+Shift+S { screenshot; }
+    Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 

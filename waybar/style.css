@@ -4,7 +4,7 @@
     padding: 0;
     margin: 0;
     min-width: 0;
-    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-family: "JetBrainsMono Nerd Font Mono", sans-serif;
     font-size: 16px;
     font-weight: 500;
 }
@@ -48,6 +48,29 @@ window#waybar > box {
     background-color: transparent;
     color: #ffffff;
     padding: 8px 0px;
+}
+
+#custom-power {
+    margin-top: -12px;
+    margin-bottom: -8px;
+    margin-right: -50px;
+}
+
+#battery {
+    padding: 0 10px;
+    color: #ffffff;
+}
+
+#battery.charging, #battery.plugged {
+    color: #26a65b;
+}
+
+#battery.warning:not(.charging) {
+    color: #f39c12;
+}
+
+#battery.critical:not(.charging) {
+    color: #e74c3c;
 }
 
 #custom-music {
