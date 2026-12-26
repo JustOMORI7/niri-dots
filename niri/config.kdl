@@ -99,6 +99,7 @@ spawn-at-startup "swaync"
 spawn-sh-at-startup "easyeffects -w"
 spawn-sh-at-startup "/nix/store/*mate-polkit*/libexec/polkit-mate-authentication-agent-1"
 spawn-sh-at-startup "python3 -m http.server 1225 --directory /home/chomu/.config/bin/dashboard"
+spawn-sh-at-startup "~/.config/bin/battery.sh --below 30"
 
 hotkey-overlay {
     skip-at-startup
@@ -142,9 +143,14 @@ window-rule {
 }
 
 window-rule {
+    match app-id="Spotify"
+    match app-id="spotifast"
+    default-column-width { proportion 0.66667; }
+}
+
+window-rule {
     match app-id="swayimg"
     match app-id="Ferdium"
-    match app-id="Spotify"
     match app-id="org.qbittorrent.qBittorrent"
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
     open-floating true
